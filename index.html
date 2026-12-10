@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Clip tình huống: Độ đồng đều hàm lượng (Kiểm nghiệm thuốc)</title>
+    <style>
+      :root {
+        --bg: #eef4f8;
+        --bg-soft: #dce9f2;
+        --surface: #fdfefe;
+        --surface-2: #f2f7fa;
+        --ink: #183042;
+        --ink-soft: #4a6074;
+        --line: #c3d5e2;
+        --accent: #1f5c8b;
+        --accent-ink: #174a72;
+        --accent-soft: #e2eef6;
+        --teal: #146c7a;
+        --teal-soft: #e0f0f2;
+        --ok: #22713f;
+        --ok-bg: #e2f3e6;
+        --bad: #b3261e;
+        --bad-bg: #fbe7e4;
+        --warn-bg: #fdf3e0;
+        --shadow: 0 10px 30px rgba(24, 58, 90, .10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #12222f;
+          --bg-soft: #17303f;
+          --surface: #1b3242;
+          --surface-2: #234052;
+          --ink: #e8f1f7;
+          --ink-soft: #b3c9d8;
+          --line: #33505f;
+          --accent: #7fb8dd;
+          --accent-ink: #a5cfe9;
+          --accent-soft: #1d3a4d;
+          --teal: #6fc3cf;
+          --teal-soft: #1d3a42;
+          --ok: #7fd79b;
+          --ok-bg: #1e3a28;
+          --bad: #ff9d94;
+          --bad-bg: #452220;
+          --warn-bg: #40351c;
+          --shadow: 0 10px 30px rgba(0, 0, 0, .35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        font-size: 16px;
+      }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 40px; }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        margin: 0 -16px;
+        padding: 30px 20px 24px;
+        background: linear-gradient(160deg, var(--bg-soft), var(--bg) 78%);
+        border-bottom: 1px solid var(--line);
+      }
+      .hero .inner { position: relative; max-width: 880px; margin: 0 auto; }
+      .hero h1 {
+        margin: 0 0 6px;
+        font-size: clamp(1.45rem, 4.6vw, 2.1rem);
+        line-height: 1.25;
+        font-weight: 800;
+        letter-spacing: -.01em;
+      }
+      .hero .sub { margin: 0 0 12px; color: var(--ink-soft); font-size: 1.02rem; font-weight: 600; }
+      .hero .meta { display: flex; flex-wrap: wrap; gap: 8px; }
+      .hero .meta span {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 12px;
+        font-size: .85rem;
+        color: var(--ink-soft);
+      }
+      section.act {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 22px 20px 24px;
+        margin-top: 22px;
+      }
+      section.act > h2 {
+        margin: 0 0 4px;
+        font-size: 1.28rem;
+        line-height: 1.35;
+        font-weight: 800;
+      }
+      .debai {
+        background: var(--teal-soft);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin: 10px 0 18px;
+        font-size: .97rem;
+      }
+      .debai strong { display: block; margin-bottom: 2px; color: var(--teal); font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
+      .debai p { margin: 0; }
+      video.clip {
+        display: block;
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: #000;
+      }
+      .clip-note { font-size: .9rem; color: var(--ink-soft); margin: 8px 0 0; }
+      .question-text {
+        background: var(--surface-2);
+        border-left: 4px solid var(--accent);
+        border-radius: 0 10px 10px 0;
+        padding: 12px 14px;
+        margin: 16px 0 0;
+        font-size: 1rem;
+      }
+      .question-text strong { color: var(--accent-ink); display: block; margin-bottom: 4px; }
+      .question-text p { margin: 0; }
+      textarea {
+        width: 100%;
+        font: inherit;
+        border: 1.5px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        min-height: 140px;
+        resize: vertical;
+        background: var(--surface-2);
+        color: var(--ink);
+        margin-top: 16px;
+      }
+      textarea:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border-radius: 10px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: #fff;
+        padding: 10px 20px;
+        min-height: 44px;
+        font-weight: 700;
+      }
+      @media (prefers-color-scheme: dark) { button { color: #12222f; } }
+      button.ghost { background: transparent; color: var(--accent-ink); }
+      button:active { transform: translateY(1px); }
+      button:disabled { opacity: .55; cursor: default; }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+      .score-line { margin-top: 14px; font-weight: 700; display: none; }
+      .score-line.show { display: block; }
+      .hint-box { display: none; background: var(--warn-bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: .95rem; }
+      .hint-box.show { display: block; }
+      .hint-box strong { color: var(--teal); display: block; margin-bottom: 4px; }
+      .hint-box ul { margin: 4px 0 0; padding-left: 20px; }
+      .retry-reminder { display: none; background: var(--bad-bg); border: 2px solid var(--bad); border-radius: 10px; padding: 12px 14px; margin-top: 12px; font-size: .95rem; font-weight: 700; }
+      .retry-reminder.show { display: block; }
+      .model { display: none; margin-top: 14px; }
+      .model.show { display: block; }
+      .model .model-text {
+        background: var(--surface-2);
+        border-left: 4px solid var(--teal);
+        border-radius: 0 10px 10px 0;
+        padding: 12px 14px;
+        font-size: .96rem;
+      }
+      .model .model-text strong { color: var(--teal); display: block; margin-bottom: 4px; }
+      .model .model-text p { margin: 0 0 8px; }
+      .model .model-text p:last-child { margin-bottom: 0; }
+      .rubric { margin-top: 12px; }
+      .rubric p.rubric-title { font-weight: 700; margin: 0 0 6px; font-size: .95rem; }
+      .rubric label {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 9px 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        min-height: 44px;
+        font-size: .95rem;
+      }
+      .rubric input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+      .rubric .pts { margin-left: auto; font-weight: 800; color: var(--teal); white-space: nowrap; }
+      .case-score { font-weight: 700; margin-top: 6px; }
+      .done-box {
+        display: none;
+        background: var(--ok-bg);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-top: 14px;
+        font-size: .97rem;
+      }
+      .done-box.show { display: block; }
+      .done-box strong { color: var(--ok); }
+      footer.src { margin-top: 26px; color: var(--ink-soft); font-size: .88rem; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div class="inner">
+          <h1>Clip tình huống: Độ đồng đều hàm lượng</h1>
+          <p class="sub">Bài 8 — Thuốc dạng rắn</p>
+          <div class="meta">
+            <span>Không tiếng · Có phụ đề</span>
+            <span>Clip: 70 giây, không tiếng, có phụ đề</span>
+            <span>Thời lượng làm bài: khoảng 15 phút</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="act" id="c25">
+        <h2>Xem clip, đánh giá kết quả phép thử độ đồng đều hàm lượng</h2>
+        <div class="debai">
+          <strong>Đề bài</strong>
+          <p>Hãy xem hết clip dưới đây (clip không có tiếng, hãy đọc phụ đề), rồi viết câu trả lời vào ô bên dưới. Tình huống trong clip là giả định, không phải ca kiểm nghiệm thật.</p>
+        </div>
+
+        <video class="clip" id="clipVideo" controls preload="metadata" playsinline src="clip.mp4">
+          Trình duyệt của bạn không phát được video. Hãy tải clip về rồi mở bằng trình phát video trên máy.
+        </video>
+        <p class="clip-note">Clip dài 70 giây, gồm 8 khung hình: thẻ tiêu đề, 6 khung hội thoại và thẻ câu hỏi cuối clip. Bạn có thể xem lại clip nhiều lần trước khi trả lời.</p>
+
+        <div class="question-text">
+          <strong>Câu hỏi trong clip</strong>
+          <p>Hãy đánh giá kết quả này theo Phương pháp 1 và cho biết bước tiếp theo phải làm gì.</p>
+        </div>
+
+        <textarea id="c25-answer" aria-label="Bài viết của bạn" placeholder="Viết câu trả lời của bạn tại đây (4–6 câu): nêu kết luận của bạn về lô thuốc, đếm số đơn vị ngoài từng khoảng giới hạn và nêu bước tiếp theo cùng tiêu chí đạt…"></textarea>
+
+        <div class="btn-row">
+          <button type="button" id="c25-grade">Nộp</button>
+          <button type="button" id="c25-reset" class="ghost">Làm lại</button>
+        </div>
+        <p class="score-line" id="c25-score" role="status"></p>
+        <div class="hint-box" id="c25HintBox" role="status"></div>
+        <div class="retry-reminder" id="c25Reminder" role="status">Bạn chỉ còn 1 lần làm lại. Hãy đọc kỹ lý thuyết trước khi làm lần 2 — chỉ khi làm đúng bạn mới hoàn thành nhiệm vụ Post-test của mình, vì vậy hãy tập trung làm bài.</div>
+
+        <div class="model" id="c25Model">
+          <div class="model-text">
+            <strong>Đáp án mẫu</strong>
+            <p>Chưa kết luận lô không đạt. Theo Phương pháp 1: đạt nếu không quá 1 đơn vị ngoài 85%–115% và không đơn vị nào ngoài 75%–125%; không đạt nếu quá 3 đơn vị ngoài 85%–115% hoặc có đơn vị ngoài 75%–125%.</p>
+            <p>Ở đây có 2 đơn vị ngoài 85%–115% (82% và 118%) nhưng vẫn trong 75%–125% nên phải thử lại trên 20 đơn vị khác lấy ngẫu nhiên; lô đạt nếu có không quá 3 trong tổng số 30 đơn vị ngoài 85%–115% và không có đơn vị nào ngoài 75%–125%. Phép thử này đánh giá theo đếm.</p>
+          </div>
+          <div class="rubric">
+            <p class="rubric-title">Tự chấm theo 3 tiêu chí (tối đa 10 điểm):</p>
+            <label><input type="checkbox" data-pts="4"><span>Kết luận đúng: phải thử lại trên 20 đơn vị khác lấy ngẫu nhiên, chưa kết luận lô không đạt.</span><span class="pts">4 điểm</span></label>
+            <label><input type="checkbox" data-pts="3"><span>Đếm đúng: 2 đơn vị ngoài 85%–115% (82% và 118%), 0 đơn vị ngoài 75%–125%.</span><span class="pts">3 điểm</span></label>
+            <label><input type="checkbox" data-pts="3"><span>Nêu đúng tiêu chí đạt trên 30 đơn vị: không quá 3 đơn vị ngoài 85%–115%, không có đơn vị nào ngoài 75%–125%.</span><span class="pts">3 điểm</span></label>
+          </div>
+          <p class="case-score">Điểm tự chấm: <span class="cs-val">0</span>/10</p>
+        </div>
+
+        <div class="done-box" id="c25Done">
+          <strong>Bạn đã hoàn thành nhiệm vụ.</strong><br>
+          Mẹo học: phép thử độ đồng đều hàm lượng theo Phương pháp 1 đánh giá theo đếm — 2 hoặc 3 đơn vị ngoài 85%–115% nhưng vẫn trong 75%–125% thì chưa kết luận không đạt mà làm thêm bước nữa với 20 đơn vị khác lấy ngẫu nhiên, rồi xét tiêu chí đạt trên tổng số 30 đơn vị.
+        </div>
+      </section>
+
+      <footer class="src">Tình huống trong clip là giả định, không dùng dữ liệu kiểm nghiệm thật.</footer>
+    </div>
+
+    <script>
+      (function () {
+        function fold(s) {
+          return String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+        }
+        // Correct answer requires ALL of: "20" together with "thu lai"
+        // or "thu them"; "85" and "115"; "75" and "125" (diacritic-insensitive).
+        function evaluate(raw) {
+          var t = fold(raw);
+          var has20 = t.indexOf("20") !== -1;
+          var hasRetry = t.indexOf("thu lai") !== -1 || t.indexOf("thu them") !== -1;
+          var has85 = t.indexOf("85") !== -1;
+          var has115 = t.indexOf("115") !== -1;
+          var has75 = t.indexOf("75") !== -1;
+          var has125 = t.indexOf("125") !== -1;
+          return { has20: has20, hasRetry: hasRetry, has85: has85, has115: has115,
+                   has75: has75, has125: has125,
+                   ok: has20 && hasRetry && has85 && has115 && has75 && has125 };
+        }
+        var attempt = 1;
+        var redoUsed = false;
+        var done = false;
+        var ta = document.getElementById("c25-answer");
+        var scoreEl = document.getElementById("c25-score");
+        var hintBox = document.getElementById("c25HintBox");
+        var reminder = document.getElementById("c25Reminder");
+        var model = document.getElementById("c25Model");
+        var doneBox = document.getElementById("c25Done");
+        var gradeBtn = document.getElementById("c25-grade");
+        var resetBtn = document.getElementById("c25-reset");
+
+        gradeBtn.addEventListener("click", function () {
+          if (done) return;
+          var r = evaluate(ta.value);
+          if (r.ok) {
+            done = true;
+            scoreEl.textContent = "Kết quả: bài viết của bạn đã đủ ý — đã nêu đúng kết luận, đếm đúng số đơn vị ngoài từng khoảng giới hạn và nêu đúng bước tiếp theo cùng tiêu chí đạt.";
+            scoreEl.classList.add("show");
+            hintBox.classList.remove("show");
+            reminder.classList.remove("show");
+            model.classList.add("show");
+            doneBox.classList.add("show");
+            gradeBtn.disabled = true;
+            resetBtn.disabled = true;
+            return;
+          }
+          if (attempt === 1) {
+            attempt = 2;
+            scoreEl.textContent = "Kết quả: bài viết của bạn còn thiếu ý. Hãy đọc gợi ý ôn tập dưới đây rồi làm lại lần 2.";
+            scoreEl.classList.add("show");
+            hintBox.innerHTML = "<strong>Gợi ý ôn tập</strong><ul><li>Ôn lại cách đếm số đơn vị có hàm lượng ngoài khoảng giới hạn trong bài giảng.</li><li>Ôn lại trường hợp nào phải làm thêm bước nữa với các đơn vị khác lấy ngẫu nhiên.</li><li>Ôn lại tiêu chí đạt khi xét tổng số đơn vị đem thử.</li></ul>";
+            hintBox.classList.add("show");
+            reminder.classList.add("show");
+          } else {
+            done = true;
+            scoreEl.textContent = "Kết quả: bài viết của bạn còn thiếu ý. Hãy đọc kỹ đáp án mẫu dưới đây và đối chiếu với bài viết của mình.";
+            scoreEl.classList.add("show");
+            hintBox.classList.remove("show");
+            reminder.classList.remove("show");
+            model.classList.add("show");
+            gradeBtn.disabled = true;
+            resetBtn.disabled = true;
+          }
+        });
+        resetBtn.addEventListener("click", function () {
+          if (redoUsed || done) return;
+          redoUsed = true;
+          ta.value = "";
+          scoreEl.classList.remove("show");
+          scoreEl.textContent = "";
+          hintBox.classList.remove("show");
+          hintBox.innerHTML = "";
+          reminder.classList.remove("show");
+          this.disabled = true;
+          this.textContent = "Đã dùng 1 lần làm lại";
+        });
+        function refreshScore() {
+          var s = 0;
+          document.querySelectorAll("#c25Model input[type=checkbox]").forEach(function (cb) {
+            if (cb.checked) s += parseInt(cb.getAttribute("data-pts"), 10);
+          });
+          document.querySelector("#c25Model .cs-val").textContent = s;
+        }
+        document.querySelectorAll("#c25Model input[type=checkbox]").forEach(function (cb) {
+          cb.addEventListener("change", refreshScore);
+        });
+      })();
+    </script>
+  </body>
+</html>
